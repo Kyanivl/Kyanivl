@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320">
+<title>Kyanivl · 数字工坊</title>
+<defs>
+<linearGradient id="ink"><stop stop-color="#75ffed"/><stop offset="1" stop-color="#b79aff"/></linearGradient>
+<radialGradient id="bg" cx="78%"><stop stop-color="#173653"/><stop offset="1" stop-color="#080e1c"/></radialGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#739cc0" opacity=".28"/></pattern>
+<path id="bus" d="M560 30h70l70 70h55 M610 90h45l35 35h65 M580 230h70l55-55h50 M620 270h45l65-65h25 M865 110h35l60-60h40 M865 135h55l35-35h45 M865 175h60l75 75 M865 200h35l60 60h40 M785 95V60l-60-60 M810 95V0 M835 95V55l55-55 M785 215v45l-60 60 M810 215v105 M835 215v45l60 60"/>
+<style>
+.flow{stroke-dasharray:16 170;animation:run 3s linear infinite}.led{animation:pulse 2s ease-in-out infinite}.snake{animation:run 6s steps(36) infinite;stroke-dasharray:10 2;stroke-dashoffset:0}
+@keyframes run{to{stroke-dashoffset:-372}}@keyframes pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<mask id="trail"><path d="M-20 266H168V242H252V266H540" stroke="white" stroke-width="12" stroke-dasharray="96 648" stroke-dashoffset="-132"><animate attributeName="stroke-dashoffset" from="0" to="-744" dur="7s" repeatCount="indefinite"/></path></mask>
+</defs>
+<rect width="1000" height="320" rx="20" fill="url(#bg)"/><rect width="1000" height="320" rx="20" fill="url(#grid)"/>
+<g fill="none" stroke-width="2"><use href="#bus" stroke="#386282"/><use href="#bus" stroke="#65ffec" class="flow"/>
+<rect x="740" y="85" width="140" height="140" rx="16" fill="#0b1529" stroke="url(#ink)"/><rect x="752" y="97" width="116" height="116" rx="9" stroke="#324667"/>
+<path d="M785 120v70m51-70-48 35 48 35" stroke="url(#ink)" stroke-width="13"/>
+</g><g fill="#78ffcd"><circle class="led" cx="765" cy="110" r="4"/><circle class="led" cx="63" cy="57" r="5"/></g>
+<g font-family="monospace" fill="#bcd2ec"><text x="82" y="63" font-size="17" letter-spacing="3">DIGITAL WORKSHOP  /  01</text>
+<text x="50" y="166" font-size="100" font-weight="900" letter-spacing="4" fill="url(#ink)">KYANIVL</text>
+<text x="58" y="211" font-size="20"><tspan fill="#68ffde">$ </tspan>hello, world<tspan class="led" fill="#b798ff">_</tspan></text></g>
+<path d="M-20 266H168V242H252V266H540" fill="none" stroke="#263953" stroke-width="10" stroke-dasharray="10 2"/>
+<path d="M-20 266H168V242H252V266H540" fill="none" stroke="url(#ink)" stroke-width="10" stroke-dasharray="10 2" mask="url(#trail)"/><rect x="554" y="261" width="10" height="10" fill="#ff989e" class="led"/>
+</svg>
