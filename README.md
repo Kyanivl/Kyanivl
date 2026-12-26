@@ -24,4 +24,6 @@
 
 ---
 
-<p align="center"><a href="https://github.com/FuckGuet">去研究所串门 →</a>　 /　 <a href="https://github.com/Kyanivl/Kyanivl/tree/main/assets">查看动画源码</a></p>
+![像素蛇扫描最近 52 周的贡献记录](assets/snake.svg)
+
+<p align="center"><a href="https://fuckguet.github.io/">研究所门户 ↗</a>　 /　 <a href="https://github.com/FuckGuet">去研究所串门 →</a>　 /　 <a href="https://github.com/Kyanivl/Kyanivl/tree/main/assets">查看动画源码</a></p>

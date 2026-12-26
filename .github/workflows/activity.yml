@@ -16,7 +16,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: ./activity.ps1
       - run: |
-          git add assets/activity.svg
+          git add assets/activity.svg assets/snake.svg
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m '更新公开贡献图'
           git push

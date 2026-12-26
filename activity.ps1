@@ -35,3 +35,37 @@ foreach($repo in 'shiguang-schedule-guet','tronclass_plus','gps-locator'){
 $svg+='</svg>'
 [void][xml]$svg
 Set-Content assets/activity.svg $svg -Encoding utf8
+
+# 从最近一周开始蛇形扫描，按格子在路径中的位置同步消隐。
+$year=@($result.data.user.contributionsCollection.contributionCalendar.weeks | Select-Object -Last 52)
+if ($year.Count -ne 52){throw '年度日历不完整'}
+$grid=''; $path='M960 24'; $step=0
+for ($i=51;$i -ge 0;$i--){
+    $x=11+18*$i
+    foreach($k in 0..6){
+        $j=if($i%2){$k}else{6-$k}
+        $y=17+18*$j
+        $path+=" L$($x+7) $($y+7)"
+        $step++
+        $day=$year[$i].contributionDays[$j]
+        if (!$day){continue}
+        $v=$day.contributionCount
+        $fill=if(!$v){'#1c2b40'}elseif($v -lt 4){'#327679'}elseif($v -lt 10){'#29acae'}else{'#73ffda'}
+        $anim=''
+        if($v){
+            $t=($step/372).ToString('0.00000',[cultureinfo]::InvariantCulture)
+            $anim="<animate attributeName='opacity' values='1;.15;1;1' keyTimes='0;$t;0.99;1' calcMode='discrete' dur='26s' repeatCount='indefinite'/>"
+        }
+        $grid+="<rect x='$x' y='$y' width='14' height='14' rx='3' fill='$fill'>$anim</rect>"
+    }
+}
+$path+=' L-126 24'
+$snake=@"
+<svg xmlns="http://www.w3.org/2000/svg" width="954" height="156" viewBox="0 0 954 156">
+<title>最近 52 周贡献 · $end</title><rect width="954" height="156" rx="14" fill="#0a1222"/>
+$grid
+<path d="$path" fill="none" stroke="#b69aff" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="90 8000" stroke-dashoffset="90"><animate attributeName="stroke-dashoffset" from="90" to="-6606" dur="26s" repeatCount="indefinite"/></path>
+<circle cx="0" cy="0" r="7" fill="#fff"><animateMotion path="$path" dur="26s" repeatCount="indefinite"/></circle></svg>
+"@
+[void][xml]$snake
+$snake | Set-Content assets/snake.svg
