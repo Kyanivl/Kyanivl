@@ -1,0 +1,22 @@
+name: 更新主页贡献图
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 16 * * *'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./activity.ps1
+      - run: |
+          git add assets/activity.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m '更新公开贡献图'
+          git push
